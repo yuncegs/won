@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora China (Yuan ¥ → Real)</title>
+  <title>Calculadora Coreia (Won ₩ → Real)</title>
 </head>
 <body style="margin: 0; padding: 10px; display: flex; justify-content: center; background: transparent;">
 
-  <div id="calc-cny-box" style="width: 100%; max-width: 320px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 14px; font-family: Arial, sans-serif; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); box-sizing: border-box;">
-    <h3 style="margin: 0 0 14px 0; font-size: 16px; color: #222; text-align: center;">China — Yuan (¥ → R$)</h3>
+  <div id="calc-krw-box" style="width: 100%; max-width: 320px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 14px; font-family: Arial, sans-serif; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); box-sizing: border-box;">
+    <h3 style="margin: 0 0 14px 0; font-size: 16px; color: #222; text-align: center;">Coreia — Won (₩ → R$)</h3>
     
-    <label for="valor-cny" style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">Valor do item em Yuan (¥):</label>
+    <label for="valor-krw" style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">Valor do item em Won (₩):</label>
     <div style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; background: #fafafa;">
-      <span style="font-weight: bold; color: #444; margin-right: 6px;">¥</span>
-      <input type="number" id="valor-cny" placeholder="0,00" min="0" step="0.01" style="border: none; background: transparent; width: 100%; font-size: 16px; outline: none;">
+      <span style="font-weight: bold; color: #444; margin-right: 6px;">₩</span>
+      <input type="number" id="valor-krw" placeholder="Ex: 10000 (sem ponto)" min="0" step="100" style="border: none; background: transparent; width: 100%; font-size: 15px; outline: none;">
     </div>
 
     <div style="background: #f4f7f6; padding: 14px 12px; border-radius: 10px; text-align: center;">
@@ -23,15 +23,19 @@
   </div>
 
   <script>
-    let taxaCnyUsd = 0.14;
-    let taxaUsdBrl = 5.69;
+    let taxaKrwUsd = 0.00072; // Cotação de reserva
+    let taxaUsdBrl = 5.69;    // Cotação de reserva
 
-    const TAXA_PROXY = 1.05;     // +5% proxy
-    const SPREAD_BANCO = 1.05;   // +5% spread do banco
-    const TAXA_IOF = 1.04;       // +4% IOF
-    const TAXA_CEG = 1.01;       // +1% sua taxa
+    // Taxas fixas em Won (KRW)
+    const TAXA_PROXY_KRW = 3000;     // +₩3.000 taxa da proxy
+    const TAXA_PAYSABLE_KRW = 2000;  // +₩2.000 taxa da Paysable
 
-    const inputCny = document.getElementById('valor-cny');
+    // Taxas em porcentagem
+    const TAXA_PAYPAL = 1.045;       // +4,5% conversão PayPal
+    const TAXA_IOF = 1.04;           // +4% IOF
+    const TAXA_CEG = 1.01;           // +1% sua taxa
+
+    const inputKrw = document.getElementById('valor-krw');
     const displayBrl = document.getElementById('resultado-brl');
 
     const dominio = ['open', 'er-api', 'com'].join('.');
@@ -40,32 +44,32 @@
     fetch(apiUrl)
       .then(res => res.json())
       .then(dados => {
-        if (dados && dados.rates && dados.rates.CNY && dados.rates.BRL) {
+        if (dados && dados.rates && dados.rates.KRW && dados.rates.BRL) {
           taxaUsdBrl = dados.rates.BRL;
-          taxaCnyUsd = 1 / dados.rates.CNY;
+          taxaKrwUsd = 1 / dados.rates.KRW;
           calcular();
         }
       })
       .catch(() => {});
 
     function calcular() {
-      const valorCny = parseFloat(inputCny.value);
+      const valorKrw = parseFloat(inputKrw.value);
 
-      if (isNaN(valorCny) || valorCny <= 0) {
+      if (isNaN(valorKrw) || valorKrw <= 0) {
         displayBrl.textContent = 'R$ 0,00';
         return;
       }
 
-      const totalCny = valorCny * TAXA_PROXY;
-      const valorUsd = totalCny * taxaCnyUsd;
-      const valorExato = valorUsd * taxaUsdBrl * SPREAD_BANCO * TAXA_IOF * TAXA_CEG;
+      const totalKrw = valorKrw + TAXA_PROXY_KRW + TAXA_PAYSABLE_KRW;
+      const valorUsd = totalKrw * taxaKrwUsd;
+      const valorExato = valorUsd * taxaUsdBrl * TAXA_PAYPAL * TAXA_IOF * TAXA_CEG;
 
       const valorArredondado = Math.round(valorExato);
 
       displayBrl.textContent = valorArredondado.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
 
-    inputCny.addEventListener('input', calcular);
+    inputKrw.addEventListener('input', calcular);
   </script>
 
 </body>
