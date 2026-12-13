@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calculadora Monsta X (Won ₩ → Real)</title>
+  <title>Calculadora Coreia (Won ₩ → Real)</title>
 </head>
 <body style="margin: 0; padding: 10px; display: flex; justify-content: center; background: transparent;">
 
-  <div id="calc-mx-box" style="width: 100%; max-width: 320px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 14px; font-family: Arial, sans-serif; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); box-sizing: border-box;">
-    <h3 style="margin: 0 0 14px 0; font-size: 16px; color: #222; text-align: center;">Monsta X — Won (₩ → R$)</h3>
+  <div id="calc-krw-box" style="width: 100%; max-width: 320px; padding: 20px; border: 1px solid #e0e0e0; border-radius: 14px; font-family: Arial, sans-serif; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.06); box-sizing: border-box;">
+    <h3 style="margin: 0 0 14px 0; font-size: 16px; color: #222; text-align: center;">Coreia — Won (₩ → R$)</h3>
     
     <label for="valor-krw" style="display: block; font-size: 13px; color: #555; margin-bottom: 6px;">Valor do item em Won (₩):</label>
     <div style="display: flex; align-items: center; border: 1px solid #ccc; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; background: #fafafa;">
@@ -26,8 +26,8 @@
     let taxaKrwUsd = 0.00072; // Cotação comercial de reserva
     let taxaUsdBrl = 5.75;    // Cotação comercial de reserva
 
-    // Taxas fixas em Won (KRW) — Monsta X sem proxy
-    const TAXA_PROXY_KRW = 0;        // Isento de taxa da proxy
+    // Taxas fixas em Won (KRW)
+    const TAXA_PROXY_KRW = 3000;     // +₩3.000 taxa da proxy
     const TAXA_PAYSABLE_KRW = 1000;  // +₩1.000 taxa de serviço Paysable
 
     // Taxas em porcentagem + margem do câmbio interno da Paysable
@@ -75,4 +75,3 @@
 
 </body>
 </html>
-
