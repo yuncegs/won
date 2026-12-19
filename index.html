@@ -23,14 +23,11 @@
   </div>
 
   <script>
-    let taxaKrwUsd = 0.00072; // Cotação de reserva
-    let taxaUsdBrl = 5.69;    // Cotação de reserva
+    let taxaKrwUsd = 0.00072;
+    let taxaUsdBrl = 5.69;
 
-    // Taxas fixas em Won (KRW)
-    const TAXA_PROXY_KRW = 3000;     // +₩3.000 taxa da proxy (outros grupos)
-    const TAXA_PAYSABLE_KRW = 2000;  // +₩2.000 taxa da Paysable
-
-    // Taxas em porcentagem
+    const TAXA_PROXY_KRW = 3000;     // +₩3.000 taxa da proxy
+    const TAXA_PAYSABLE = 1.01;      // +1% taxa da Paysable
     const TAXA_PAYPAL = 1.045;       // +4,5% conversão PayPal
     const SPREAD_SICREDI = 1.01;     // +1% spread Sicredi
     const TAXA_IOF = 1.04;           // +4% IOF
@@ -61,7 +58,7 @@
         return;
       }
 
-      const totalKrw = valorKrw + TAXA_PROXY_KRW + TAXA_PAYSABLE_KRW;
+      const totalKrw = (valorKrw + TAXA_PROXY_KRW) * TAXA_PAYSABLE;
       const valorUsd = totalKrw * taxaKrwUsd;
       const valorExato = valorUsd * taxaUsdBrl * TAXA_PAYPAL * SPREAD_SICREDI * TAXA_IOF * TAXA_CEG;
 
@@ -75,3 +72,4 @@
 
 </body>
 </html>
+
